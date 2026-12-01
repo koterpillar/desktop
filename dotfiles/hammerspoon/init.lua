@@ -75,12 +75,12 @@ end
 codeFilter = hs.window.filter.new('Code')
 codeFilter:subscribe(hs.window.filter.windowCreated, codeWindowCreated)
 
-function cursorWindowCreated(win, app, event)
+function grokBuildWindowCreated(win, app, event)
   mainFullScreen(win)
 end
 
-cursorFilter = hs.window.filter.new('Cursor')
-cursorFilter:subscribe(hs.window.filter.windowCreated, cursorWindowCreated)
+grokBuildFilter = hs.window.filter.new('Grok Build')
+grokBuildFilter:subscribe(hs.window.filter.windowCreated, grokBuildWindowCreated)
 
 function refresh()
   local zoomApp = hs.application.get('us.zoom.xos')
@@ -97,10 +97,10 @@ function refresh()
     end
   end
 
-  local cursorApp = hs.application.get('Cursor')
-  if cursorApp then
-    for _, win in pairs(cursorApp:allWindows()) do
-      cursorWindowCreated(win, cursorApp, nil)
+  local grokBuildApp = hs.application.get('com.todesktop.230313mzl4w4u92')
+  if grokBuildApp then
+    for _, win in pairs(grokBuildApp:allWindows()) do
+      grokBuildWindowCreated(win, grokBuildApp, nil)
     end
   end
 end

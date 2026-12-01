@@ -158,7 +158,7 @@ let vscode = "com.microsoft.VSCode"
 
 let ides = [
     vscode,
-    "com.todesktop.230313mzl4w4u92" -- Cursor
+    "com.todesktop.230313mzl4w4u92" -- Grok Build
 ]
 
 let unlessVim: Condition = unlessApp (concat Text [terminalApps, niceApps, ides])

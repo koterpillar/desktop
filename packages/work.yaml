@@ -19,7 +19,7 @@
   binary: kubectl
   raw: kubectl
 - system: maven
-- system: cursor
+- system: grok-build-app
   auto_updates: true
   $if:
     os: darwin
