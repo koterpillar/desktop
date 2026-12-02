@@ -16,8 +16,13 @@
   - baseline
   $unless:
     hostname: DQ94*
-- repo: pingdotgg/t3code
-  binary: t3
+- $switch: os
+  linux:
+    repo: pingdotgg/t3code
+    binary: t3
+    application: t3
+  darwin:
+    system: t3-code
 - skill: DietrichGebert/ponytail
   agents: claude-code
 - skill: AminBlg/SimpleEnglish
