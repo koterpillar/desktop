@@ -2,7 +2,7 @@
   "place": "none",
   "title": "Tabs",
   "cloned_from": {
-    "name": "tabs",
-    "version": "0.1.13"
+    "name": "sheet-tabs",
+    "version": "0.1.20"
   }
 }

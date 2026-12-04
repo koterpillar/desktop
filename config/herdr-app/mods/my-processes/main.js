@@ -1,6 +1,16 @@
 import { View, div, svg } from "gpui-kit";
 import { h_flex, v_flex } from "gpui-base";
-import { checking, exec, hc, layout, panes, settings, spaces, theme, window } from "herdr";
+import { checking, exec, hc, layout, panes, props, settings, spaces, theme, window } from "herdr";
+
+// The panel sits at any depth of the layout (Herdr 0.1.19 nests it inside the sheet).
+function find(node, id) {
+  if (node?.id === id) return node;
+  for (const child of node?.children ?? []) {
+    const found = find(child, id);
+    if (found) return found;
+  }
+  return null;
+}
 
 // Homebrew and Linux ship different versions of pstree.
 const PSTREE = `
@@ -43,10 +53,8 @@ export default class Processes extends View {
   }
 
   refresh(cx) {
-    const panel = layout()?.children?.find((node) => node.id === "work")
-      ?.children.find((node) => node.id === "work-body")
-      ?.children.find((node) => node.id === "panel");
-    if (!panel || panel.hidden || panel.children.find((node) => node.id === "panel-body")?.active !== "processes"
+    const panel = find(layout(), "panel");
+    if (!panel || panel.hidden || find(panel, "panel-body")?.active !== "processes"
       || !window()?.visible) {
       this.snapshot = null;
       return;
@@ -136,10 +144,15 @@ export default class Processes extends View {
     const t = theme();
     const font = settings().font_family ?? "JetBrains Mono";
     const roots = this.snapshot?.roots ?? [];
-    return v_flex().id("processes").size_full().min_h(0).rounded(10).overflow_hidden()
-      .bg(t.background).border_1().border_color(t.border).text_color(t.foreground).text_size(13)
-      .child(h_flex().h(42).flex_none().px(14).items_center().border_b(1).border_color(t.border)
-        .child(div().flex_1().font_semibold().child("Processes"))
+    // "bare" drops the panel's card look so the layout's surface shows through, like Files and Changes.
+    const bare = props()?.bare === true;
+    return v_flex().id("processes").size_full().min_h(0).overflow_hidden()
+      .text_color(t.foreground).text_size(13)
+      .when(!bare, (el) => el.rounded(10).bg(t.background).border_1().border_color(t.border))
+      .child(h_flex().h(bare ? 32 : 42).flex_none().px(14).items_center()
+        .when(bare, (el) => el.text_size(12.5))
+        .when(!bare, (el) => el.border_b(1).border_color(t.border))
+        .child((bare ? div().font_medium() : div().font_semibold()).flex_1().child("Processes"))
         .when(roots.length > 0, (el) => el.child(div().text_size(11).text_color(t.muted).child("PID"))))
       .child(div().flex_1().min_h(0).relative()
         .child(v_flex().id("process-tree").absolute().inset_0().overflow_y_scroll().p(7).gap(8)

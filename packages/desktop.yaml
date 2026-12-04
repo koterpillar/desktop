@@ -146,17 +146,36 @@
       $url: https://releases.herdr.dev/core/latest.json
   binary: herdr-core
 - links: config/herdr-app
-  name: herdr-links-symlink
-  destination: .config/herdr-app
-  exclude:
-    - AGENTS.md
-    - my-icons
-- links: config/herdr-app
   name: herdr-links-copy
   destination: .config/herdr-app
   method: copy
+  exclude:
+    # Herdr writes these itself (zoom, Look options, fonts, the theme picker), so they stay
+    # links and the repository sees Herdr's changes. Everything else is copied: Herdr cannot
+    # load icons or relative module imports through a link, and it only reloads a mod whose
+    # file is replaced.
+    - settings.json
+    - layouts/my-main.json
+    # Not configuration: the repository's AGENTS.md is notes for agents (Herdr writes its own
+    # file at that path), and the sync script is for agents only. After editing the
+    # configuration here, agents run it or copy the changed files (AGENTS.md has the details).
+    - AGENTS.md
+    - tools/herdr-sync
+# settings.json stays a link because Herdr writes it while running (zoom, theme, fonts, Look
+# options). Through the link those writes land in the repository; as a copy, the next sync or
+# Mybox run would copy the old version back over them.
+- links: config/herdr-app
+  name: herdr-links-symlink
+  destination: .config/herdr-app
   include:
-    - my-icons
+    - settings.json
+# Same for the layout file: Herdr's theme menu writes its root "theme". It needs its own rule
+# because Mybox ANDs include entries, so one rule listing both files would match neither.
+- links: config/herdr-app
+  name: herdr-links-symlink-layout
+  destination: .config/herdr-app
+  include:
+    - layouts/my-main.json
 - $switch: os
   linux:
     repo: kovidgoyal/kitty
