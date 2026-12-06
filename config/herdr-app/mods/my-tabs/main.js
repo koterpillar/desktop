@@ -10,16 +10,15 @@ const TAB_HEIGHT = 35;
 // The side panels the tab row offers beyond Files and Changes, with the room their labels need.
 const EXTRA_PANELS = [["processes", "Processes", "my-icons/cpu.svg", 96]];
 
-// A tab Herdr named (unnamed, or after its program) follows its agent's live
-// title, as the agents list does; a name the person gave stays.
+// A tab Herdr named (unnamed, or after its program) follows its live title,
+// as the agents list does; a name the person gave stays.
 function label(tab, lead) {
   const prog = lead?.program?.name;
   const base = tab.named ? tab.name : prog ?? "Terminal";
-  if (!lead?.program?.agent) return base;
-  const live = clean(lead.title);
+  const live = clean(lead?.title);
   // clean() would strip a path's leading ~ or /: test the title with only its status glyph gone.
-  const path = /^[~/]|^[A-Za-z]:\\/.test((lead.title ?? "").replace(/^[^\p{L}\p{N}~/]+/u, ""));
-  const telling = live && live !== lead.terminal && live !== prog && !path && !live.includes("@") && live.toLowerCase() !== lead.program.key;
+  const path = /^[~/]|^[A-Za-z]:\\/.test((lead?.title ?? "").replace(/^[^\p{L}\p{N}~/]+/u, ""));
+  const telling = live && live !== lead?.terminal && live !== prog && !path && !live.includes("@") && live.toLowerCase() !== lead?.program?.key;
   return (tab.name === prog || !tab.named) && telling ? live : base;
 }
 
