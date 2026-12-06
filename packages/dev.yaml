@@ -55,3 +55,6 @@
   binary: shellcheck
   exclude: tar.gz
 - system: tcpdump
+- repo: watchexec/watchexec
+  exclude: b3
+  binary: watchexec
