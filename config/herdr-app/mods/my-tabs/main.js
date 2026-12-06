@@ -4,8 +4,8 @@ import { spaces, panes, checking, run, openOverlay, theme, window, shared, setSh
 import { SIDEBAR, DEFAULT_SIDEBAR_WIDTH, expanded, findNode, railWidth, sidebarMode, sidebarWidthKey, resizeSidebar, rememberWidth, toggleSidebar, hideSidebar, showSidebar } from "./sidebar.js";
 
 
-// Same as the agents mod: drops a status glyph, keeps a leading bracket or quote.
-const clean = (s) => (s ?? "").replace(/^[^\p{L}\p{N}\p{Ps}\p{Pi}]+/u, "").replace(/^\[ [!.] \] /, "").trim();
+// Drop a status glyph and keep punctuation that starts a title.
+const clean = (s) => (s ?? "").replace(/^[^\p{L}\p{N}\p{Ps}\p{Pi}@]+/u, "").replace(/^\[ [!.] \] /, "").trim();
 const TAB_HEIGHT = 35;
 // The side panels the tab row offers beyond Files and Changes, with the room their labels need.
 const EXTRA_PANELS = [["processes", "Processes", "my-icons/cpu.svg", 96]];
@@ -17,8 +17,8 @@ function label(tab, lead) {
   const base = tab.named ? tab.name : prog ?? "Terminal";
   const live = clean(lead?.title);
   // clean() would strip a path's leading ~ or /: test the title with only its status glyph gone.
-  const path = /^[~/]|^[A-Za-z]:\\/.test((lead?.title ?? "").replace(/^[^\p{L}\p{N}~/]+/u, ""));
-  const telling = live && live !== lead?.terminal && live !== prog && !path && !live.includes("@") && live.toLowerCase() !== lead?.program?.key;
+  const path = /^(?:[\w.-]+@[\w.-]+:\s*)?(?:[~/]|[A-Za-z]:\\)/.test((lead?.title ?? "").replace(/^[^\p{L}\p{N}@~/]+/u, ""));
+  const telling = live && live !== lead?.terminal && live !== prog && !path && live.toLowerCase() !== lead?.program?.key;
   return (tab.name === prog || !tab.named) && telling ? live : base;
 }
 
