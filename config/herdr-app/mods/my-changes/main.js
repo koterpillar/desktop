@@ -358,7 +358,7 @@ export default class Changes extends View {
               // Herdr only permits click handlers on the list, outside the deferred row renderer.
               .on_item_click((index, cx) => {
                 const row = rows[Number(index)];
-                if (path && row?.number !== undefined) copyOrInsert(cx, `${path}:${row.number}\n\n> ${row.source}\n`);
+                if (path && row?.number !== undefined) copyOrInsert(cx, `${path}:${row.number}\n\n> ${row.source}\n\n`);
               }).size_full())))
         .child(Scrollbar.vertical("changes-diff").viewport_from_layout().absolute().inset_0())
         .when(!this.open && this.files.length > 0, (e) => e.child(div().absolute().top(6).px(12).text_size(11).text_color(t.dim).child("Select a file to view its changes"))))
