@@ -156,14 +156,10 @@
     # file is replaced.
     - settings.json
     - layouts/my-main.json
-    # Not configuration: the repository's AGENTS.md is notes for agents (Herdr writes its own
-    # file at that path), and the sync script is for agents only. After editing the
-    # configuration here, agents run it or copy the changed files (AGENTS.md has the details).
+    # Herdr writes its own AGENTS.md. The repository copy documents manual installation.
     - AGENTS.md
-    - tools/herdr-sync
-# settings.json stays a link because Herdr writes it while running (zoom, theme, fonts, Look
-# options). Through the link those writes land in the repository; as a copy, the next sync or
-# Mybox run would copy the old version back over them.
+# settings.json stays a link so Herdr writes changes to the repository. A Mybox run would
+# otherwise overwrite those changes with the old copy.
 - links: config/herdr-app
   name: herdr-links-symlink
   destination: .config/herdr-app

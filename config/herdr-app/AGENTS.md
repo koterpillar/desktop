@@ -1,15 +1,25 @@
 # Herdr configuration
 
-Herdr reads its live configuration from `~/.config/herdr-app/`. This directory in the dotfiles repository, `config/herdr-app/`, holds the configuration you can commit.
+Herdr reads its live configuration from `~/.config/herdr-app/`. Edit the repository files in `config/herdr-app/` first. If you edit or create a file in Herdr, bring the intended changes back to the repository before you commit.
 
-Edit the repository files when possible. If you change the live configuration, make sure that the corresponding changes are present here before committing.
+Mybox installs these files on a full run. To apply changes by hand, copy the repository configuration files to the same relative paths under `~/.config/herdr-app/`. Skip `AGENTS.md` because Herdr writes its own copy there.
 
-Mybox copies this directory into `~/.config/herdr-app/` on a full run, so an edit here does not reach Herdr by itself. After every change, put it there: run `config/herdr-app/tools/herdr-sync` from the repository root, or copy the changed files yourself. Then check `herdr-app status` for errors.
+Keep `settings.json` and `layouts/my-main.json` as symbolic links to their repository files. Herdr writes to those paths when you change its appearance. If either path is a regular file, bring any intended changes back to the repository before restoring the link.
 
-`settings.json` and `layouts/my-main.json` are symbolic links instead of copies: Herdr writes them itself (zoom, Look options, fonts, the theme picker), and this way the repository sees those changes. If Herdr replaces a link with a file, bring the intended changes back here. A file Herdr creates in `~/.config/herdr-app/`, such as a layout or mod duplicated in the app, exists only there until you copy it into this directory.
+Use a temporary file next to the destination, then move it into place. Herdr reloads a mod when the file is replaced. Copy icons and all mod files, including files imported by another mod file, as regular files. Herdr needs regular files to load those icons and imports.
 
-The files are copied rather than linked because Herdr cannot load icons or a relative module import (`./sidebar.js`) through a symbolic link. Herdr also reloads a mod only when its file is replaced, not when it is overwritten in place, so when you copy by hand, replace the file: `cp --remove-destination <file> ~/.config/herdr-app/<the same path>`. A plain `cp` overwrites in place and Herdr keeps the old mod. Layouts reload on their own.
+From the repository root, set `file` to the path under `config/herdr-app/` for each file you copy.
 
-The sync rules in [`packages/desktop.yaml`](../../packages/desktop.yaml) exclude this `AGENTS.md`, which Herdr writes itself, and `tools/herdr-sync`, which only agents run.
+```sh
+(
+    file=mods/my-tabs/main.js
+    destination="$HOME/.config/herdr-app/$file"
+    directory="$(dirname "$destination")"
+    mkdir -p "$directory" || exit 1
+    temporary="$(mktemp "$directory/.herdr-copy.XXXXXX")" || exit 1
+    trap 'rm -f "$temporary"' EXIT
+    cp -p "config/herdr-app/$file" "$temporary" && mv -f "$temporary" "$destination"
+)
+```
 
-Create new configuration files in this repository first, then sync.
+If you delete or rename a repository file, remove its old live copy by hand. Keep files Herdr created, such as its data and any layouts or mods you duplicated in the app. After copying, run `herdr-app status` and look for errors.
