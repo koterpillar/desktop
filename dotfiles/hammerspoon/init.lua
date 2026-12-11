@@ -7,6 +7,61 @@ end
 
 configWatcher = hs.pathwatcher.new(realConfigPath(), hs.reload):start()
 
+-- Dismiss individual Secretive signing notifications from Herdr Core, VS Code, and launchd.
+local function isDismissibleSecretiveAlert(element, children)
+  local title
+  for _, child in ipairs(children) do
+    if child:attributeValue("AXIdentifier") == "title" then
+      title = child:attributeValue("AXValue")
+      break
+    end
+  end
+  if title ~= "Signed Request from Herdr Core"
+    and title ~= "Signed Request from Code"
+    and title ~= "Signed Request from launchd" then
+    return false
+  end
+
+  -- Notification Center prefixes the description with its sender label.
+  local description = element:attributeValue("AXAttributedDescription")
+  if type(description) == "userdata" then
+    description = description:getString()
+  end
+  local sender = type(description) == "string" and description:match("^([^,]+),")
+  return sender == "Secretive" or sender == "SecretAgent"
+end
+
+local function dismissSecretiveSigningNotifications(element)
+  local children = element:attributeValue("AXChildren") or {}
+  local subrole = element:attributeValue("AXSubrole")
+  if subrole == "AXNotificationCenterBanner" or subrole == "AXNotificationCenterAlert" then
+    if isDismissibleSecretiveAlert(element, children) then
+      for _, action in ipairs(element:actionNames() or {}) do
+        if action == "Close" or action:match("^Name:Close\n") then
+          element:performAction(action)
+          break
+        end
+      end
+    end
+    return
+  end
+
+  -- shortcut: collapsed stacks expose only Clear All, so match individual banners.
+  for _, child in ipairs(children) do
+    dismissSecretiveSigningNotifications(child)
+  end
+end
+
+secretiveSigningNotificationTimer = hs.timer.doEvery(1, function()
+  local app = hs.application.get("com.apple.notificationcenterui")
+  if app then
+    local center = hs.axuielement.applicationElement(app)
+    for _, window in ipairs(center:attributeValue("AXWindows") or {}) do
+      dismissSecretiveSigningNotifications(window)
+    end
+  end
+end)
+
 function orderedScreens()
   local screens = hs.screen.allScreens()
   local sorted = {}
