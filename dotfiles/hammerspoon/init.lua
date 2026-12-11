@@ -31,7 +31,13 @@ local function isDismissibleSecretiveAlert(element, children)
   return sender == "Secretive" or sender == "SecretAgent"
 end
 
-local function dismissSecretiveSigningNotifications(element)
+local function dismissSecretiveSigningNotifications(element, ancestors)
+  for _, ancestor in ipairs(ancestors) do
+    if ancestor == element then
+      return
+    end
+  end
+
   local children = element:attributeValue("AXChildren") or {}
   local subrole = element:attributeValue("AXSubrole")
   if subrole == "AXNotificationCenterBanner" or subrole == "AXNotificationCenterAlert" then
@@ -47,20 +53,22 @@ local function dismissSecretiveSigningNotifications(element)
   end
 
   -- shortcut: collapsed stacks expose only Clear All, so match individual banners.
+  ancestors[#ancestors + 1] = element
   for _, child in ipairs(children) do
-    dismissSecretiveSigningNotifications(child)
+    dismissSecretiveSigningNotifications(child, ancestors)
   end
+  ancestors[#ancestors] = nil
 end
 
-secretiveSigningNotificationTimer = hs.timer.doEvery(1, function()
+secretiveSigningNotificationTimer = hs.timer.new(1, function()
   local app = hs.application.get("com.apple.notificationcenterui")
   if app then
     local center = hs.axuielement.applicationElement(app)
     for _, window in ipairs(center:attributeValue("AXWindows") or {}) do
-      dismissSecretiveSigningNotifications(window)
+      dismissSecretiveSigningNotifications(window, {})
     end
   end
-end)
+end, true):start()
 
 function orderedScreens()
   local screens = hs.screen.allScreens()
