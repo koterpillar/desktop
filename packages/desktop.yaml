@@ -203,6 +203,7 @@
 - system: thaw
   $if:
     os: darwin
+  auto_updates: true
 - python: torrt
 - system: vial
   $if:
