@@ -91,11 +91,5 @@
       "~/.config/herdr-app/*": "allow"
     }
   },
-  "mcp": {
-    "Home Assistant": {
-      "type": "remote",
-      "url": "https://home.koterpillar.com/api/mcp",
-      "oauth": {}
-    }
-  }
+  "mcp": {}
 }
