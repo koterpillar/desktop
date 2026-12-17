@@ -171,6 +171,8 @@ let browser: Condition = ifApp [
     "com.google.Chrome",
 ]
 
+let zoom = "us.zoom.xos"
+
 let Manipulator = {
     conditions: Optional (List Condition),
     from: From,
@@ -283,6 +285,12 @@ let manipulators1 = [
     manipulatorFor unlessNiceApp (fromCtrl "hyphen") [toCommand "hyphen"],
     manipulatorFor unlessNiceApp (fromCtrl "equal_sign") [toCommand "equal_sign"],
     manipulatorFor unlessNiceApp (fromCtrl "0") [toCommand "0"],
+    -- Zoom meeting shortcuts.
+    manipulatorFor (ifApp [zoom]) (fromModifiersStrict ["option"] "m") [toModifiers ["command", "shift"] "m"], -- Alt+H
+    manipulatorFor (ifApp [zoom]) (fromModifiersStrict ["option"] "b") [toModifiers ["command", "shift"] "b"], -- Alt+V
+    manipulatorFor (ifApp [zoom]) (fromModifiersStrict ["option"] "a") [toModifiers ["command", "shift"] "a"], -- Alt+A
+    -- for some reason Zoom maps physical Opt-Y
+    manipulatorFor (ifApp [zoom]) (fromModifiersStrict ["option"] "o") [toOption "y"], -- Alt+Y
     -- Window manipulation
     manipulatorForAll (fromModifiersStrict ["command"] "left_arrow") [toModifiers ["control", "fn"] "left_arrow"],
     manipulatorForAll (fromModifiersStrict ["command"] "right_arrow") [toModifiers ["control", "fn"] "right_arrow"],
@@ -312,7 +320,7 @@ let quickApps = [
     herdr,
     vscode,
     "com.tinyspeck.slackmacgap",      -- Slack
-    "us.zoom.xos"                     -- Zoom
+    zoom
 ]
 
 let quickSwitch = \(app: IndexedText) ->
