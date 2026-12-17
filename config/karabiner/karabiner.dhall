@@ -1,6 +1,41 @@
 -- Key codes are physical positions named after QWERTY, so under Colemak-DH
 -- they are not the letters they type: "u" types L, "l" types I, "e" types F
 
+let Key =
+    < a | b | c | d | e | f | g | h | i | j | k | l | m
+    | n | o | p | q | r | s | t | u | v | w | x | y | z | semicolon
+    >
+
+let toQwerty = \(key: Key) -> merge {
+    a = "a",
+    b = "t",
+    c = "c",
+    d = "v",
+    e = "k",
+    f = "e",
+    g = "g",
+    h = "m",
+    i = "l",
+    j = "y",
+    k = "n",
+    l = "u",
+    m = "h",
+    n = "j",
+    o = "semicolon",
+    p = "r",
+    q = "q",
+    r = "s",
+    s = "d",
+    t = "f",
+    u = "i",
+    v = "b",
+    w = "w",
+    x = "x",
+    y = "o",
+    z = "z",
+    semicolon = "p"
+} key
+
 let optionFold = https://prelude.dhall-lang.org/Optional/fold.dhall
 let optionDefault = https://prelude.dhall-lang.org/Optional/default.dhall
 
@@ -285,12 +320,19 @@ let manipulators1 = [
     manipulatorFor unlessNiceApp (fromCtrl "hyphen") [toCommand "hyphen"],
     manipulatorFor unlessNiceApp (fromCtrl "equal_sign") [toCommand "equal_sign"],
     manipulatorFor unlessNiceApp (fromCtrl "0") [toCommand "0"],
-    -- Zoom meeting shortcuts.
-    manipulatorFor (ifApp [zoom]) (fromModifiersStrict ["option"] "m") [toModifiers ["command", "shift"] "m"], -- Alt+H
-    manipulatorFor (ifApp [zoom]) (fromModifiersStrict ["option"] "b") [toModifiers ["command", "shift"] "b"], -- Alt+V
-    manipulatorFor (ifApp [zoom]) (fromModifiersStrict ["option"] "a") [toModifiers ["command", "shift"] "a"], -- Alt+A
-    -- for some reason Zoom maps physical Opt-Y
-    manipulatorFor (ifApp [zoom]) (fromModifiersStrict ["option"] "o") [toOption "y"], -- Alt+Y
+    -- Zoom meeting shortcuts
+    manipulatorFor (ifApp [zoom])
+        (fromModifiersStrict ["option"] (toQwerty Key.h))
+        [toModifiers ["command", "shift"] (toQwerty Key.h)],
+    manipulatorFor (ifApp [zoom])
+        (fromModifiersStrict ["option"] (toQwerty Key.v))
+        [toModifiers ["command", "shift"] (toQwerty Key.v)],
+    manipulatorFor (ifApp [zoom])
+        (fromModifiersStrict ["option"] (toQwerty Key.a))
+        [toModifiers ["command", "shift"] (toQwerty Key.a)],
+    manipulatorFor (ifApp [zoom])
+        (fromModifiersStrict ["option"] (toQwerty Key.y))
+        [toOption "y"],
     -- Window manipulation
     manipulatorForAll (fromModifiersStrict ["command"] "left_arrow") [toModifiers ["control", "fn"] "left_arrow"],
     manipulatorForAll (fromModifiersStrict ["command"] "right_arrow") [toModifiers ["control", "fn"] "right_arrow"],
@@ -301,7 +343,7 @@ let manipulators1 = [
     -- Generic OS and windows management
     manipulatorForAll (fromModifier "option" "f4") [toCommand "q"],
     manipulatorForAll (fromModifier "option" "grave_accent_and_tilde") [toModifier "left_command" "grave_accent_and_tilde"],
-    manipulatorForAll (fromModifier "command" "u") [toModifiers ["control", "command"] "q"]  -- Win+L to lock screen
+    manipulatorForAll (fromModifier "command" (toQwerty Key.l)) [toModifiers ["control", "command"] "q"]  -- Lock screen
 ]
 
 let enumerate = https://prelude.dhall-lang.org/Natural/enumerate.dhall
