@@ -163,7 +163,10 @@
   binary: yq
   raw: yq
 - system: zsh
-- shell: /bin/zsh
+- shell:
+    $switch: os
+    linux: /bin/zsh
+    darwin: /opt/homebrew/bin/zsh
 - clone: zsh-users/zsh-autosuggestions
   destination: .zsh-plugins/zsh-autosuggestions
 - clone: popstas/zsh-command-time
