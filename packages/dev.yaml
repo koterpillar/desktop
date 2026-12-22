@@ -58,5 +58,3 @@
 - repo: watchexec/watchexec
   exclude: b3
   binary: watchexec
-  release:
-    exclude: v2.9.0
