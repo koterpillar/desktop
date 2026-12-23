@@ -1,7 +1,8 @@
 {
   "zoom": 1.0,
   "sounds": {
-    "enabled": true
+    "enabled": true,
+    "done": "sounds/sony_ericsson_messagealert1.mp3"
   },
   "font": "Fira Code",
   "font_size": 12.0,
