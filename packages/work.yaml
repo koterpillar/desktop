@@ -38,8 +38,6 @@
   $if:
     os: linux
 - system: amazon-workspaces
-- repo: cloudflare/cloudflared
-  binary: cloudflared
 - system: intellij-idea
   $if:
     os: darwin

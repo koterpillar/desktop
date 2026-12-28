@@ -1,10 +1,6 @@
 - repo: pypa/pipx
   binary: pipx
   raw: pipx
-- system:
-    $switch: os
-    linux: python3-ipython
-    darwin: ipython
 - python: poetry
 - repo: astral-sh/uv
   binary:

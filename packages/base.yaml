@@ -85,15 +85,11 @@
 - system: iotop
   $if:
     os: linux
-- repo: mazznoer/lolcrab
-  binary: lolcrab
 - system: lsof
 - system: make
 - repo: jdx/mise
   suffix: .tar.xz
   binary: mise
-- system: moreutils
-- system: ncdu
 - repo: neovim/neovim
   binary: nvim
   root: true

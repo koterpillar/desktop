@@ -1,7 +1,3 @@
-- repo: denoland/deno
-  prefix: deno-
-  binary: deno
-  exclude: bsdiff
 - system:
     $switch: os
     linux: nodejs
