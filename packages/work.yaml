@@ -1,5 +1,4 @@
 - url: https://acli.atlassian.com/darwin/latest/acli_darwin_arm64/acli
-  raw: true
   binary: acli
 - repo: argoproj/argo-workflows
   binary: argo
@@ -84,5 +83,4 @@
   $if:
     os: darwin
 - url: https://teamwork-graph.atlassian.com/cli/rovo-install
-  raw: true
   binary: rovo-install
