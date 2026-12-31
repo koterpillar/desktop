@@ -13,6 +13,7 @@
 - host: taohua
   component:
     - maker
+    - puppet
 - host: liushu
   component: smarthome
 - host: DQ94*

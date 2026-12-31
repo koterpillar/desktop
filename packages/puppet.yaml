@@ -1,0 +1,3 @@
+- system: ruby-devel
+- gem: openvox
+- gem: puppet-lint
